@@ -1,4 +1,5 @@
 'use client'
+import { supports3D } from './display'
 import React,{useEffect,useRef,useState,lazy,Suspense} from 'react'
 import {RotateCcw,RotateCw,Play,Pause} from 'lucide-react'
 import {attempt} from './attempt'
@@ -14,8 +15,7 @@ const [active,S]=useState(false),[ready,W]=useState(false),[close,C]=useState(fa
 const pair=useRef<HTMLDivElement>(null),ref=useRef<HTMLDivElement>(null),progress=useRef(.45),seen=useRef(false)
 const seek=(v:number)=>{P(v);progress.current=v}
 useEffect(()=>{
- const gl=document.createElement('canvas').getContext('webgl2')
- W(!!gl);gl?.getExtension('WEBGL_lose_context')?.loseContext()
+ W(supports3D())
  const observer=new IntersectionObserver(([e])=>{
 
  if(e.isIntersecting&&!seen.current){

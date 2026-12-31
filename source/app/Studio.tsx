@@ -1,4 +1,5 @@
 'use client'
+import { supports3D } from './display'
 import React,{useEffect,useRef,useState,useCallback,lazy,Suspense} from 'react'
 import {RotateCw,RotateCcw,Play,Pause,Repeat2} from 'lucide-react'
 const Model=lazy(()=>import('./Model'))
@@ -15,8 +16,7 @@ export default function Studio({de,Hand}:{de:boolean,Hand:React.ComponentType<{s
  const stage=useRef<HTMLDivElement>(null),progress=useRef(1),reduce=useRef(false)
  useEffect(()=>{
  reduce.current=matchMedia('(prefers-reduced-motion: reduce)').matches
- const gl=document.createElement('canvas').getContext('webgl2')
- W(!!gl);gl?.getExtension('WEBGL_lose_context')?.loseContext()
+ W(supports3D())
  const observer=new IntersectionObserver(([entry])=>S(entry.isIntersecting),{rootMargin:'240px'})
  observer.observe(stage.current!)
  return()=>observer.disconnect()

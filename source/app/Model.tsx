@@ -1,5 +1,5 @@
 'use client'
-import {Canvas,useFrame} from '@react-three/fiber'
+import {Canvas,useFrame,useThree} from '@react-three/fiber'
 import React,{useRef,useState,memo} from 'react'
 import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js'
@@ -399,6 +399,31 @@ function Mechanism({core,fault,auto,rot}:any){
  </group>}
  </group>
 }
+// Keep the full-screen render near a Full HD pixel budget, even on high-DPI phones.
+function SceneSettings({featured}: {featured: boolean}) {
+  const { gl, scene, size, setDpr } = useThree()
+  React.useLayoutEffect(() => {
+    const pixels = Math.max(1, size.width * size.height)
+    const budget = featured ? 1920 * 1080 : 1280 * 720
+    const density = Math.max(window.devicePixelRatio || 1, featured ? 1.5 : 1)
+    setDpr(Math.min(2, density, Math.sqrt(budget / pixels)))
+  }, [featured, size.width, size.height, setDpr])
+
+  React.useLayoutEffect(() => {
+    const room = new RoomEnvironment()
+    const generator = new T.PMREMGenerator(gl)
+    const environment = generator.fromScene(room, 0, 0.1, 100, {size: 64})
+    room.dispose()
+    generator.dispose()
+    scene.environment = environment.texture
+    return () => {
+      scene.environment = null
+      environment.dispose()
+    }
+  }, [scene, gl])
+  return null
+}
+
 function Model(props:any){
 const [drag,set]=useState(0),start=useRef(0)
 React.useEffect(()=>{
@@ -418,7 +443,8 @@ return <div className="canvas" style={{touchAction:props.hero?'pan-y':'pan-y',cu
  if(next!==drag)props.onDrag?.()
  set(next)
 }}}>
-<Canvas orthographic={!!props.robot} dpr={[1,1.25]} camera={props.robot?{position:[0,0,24],zoom:50}:{position:[0,0,props.hero?24:10],fov:props.hero?18:42}} onCreated={({scene,gl})=>{const pm=new T.PMREMGenerator(gl);scene.environment=pm.fromScene(new RoomEnvironment(),0,0.1,100,{size:64}).texture;pm.dispose()}}>
+<Canvas orthographic={!!props.robot} dpr={1} gl={{antialias:true}} camera={props.robot?{position:[0,0,24],zoom:50}:{position:[0,0,props.hero?24:10],fov:props.hero?18:42}}>
+<SceneSettings featured={!!props.hero && !props.patient}/>
 <directionalLight position={[4,5,4]} intensity={2}/><pointLight position={[-3,1,1]} color="#00eaff" intensity={20}/>{props.robot?<Arm robot={props.robot} layer={props.layer} rot={props.reset*.55+drag*.012}/>:props.core!==undefined?<Mechanism {...props} rot={props.rot+drag*.012}/>:props.patient?<PatientScene limited={props.limited} anatomy={props.anatomy} progress={props.progress} close={props.close} rot={props.rot+drag*.012}/>:props.hero?<Arm layer={props.layer} auto={props.auto} rot={props.rot+drag*.012}/>:props.fit!==undefined?<FullHand {...props} rot={props.rot+drag*.012}/>:<Rig {...props} rot={props.rot+drag*.012}/>}{sensors&&<TrackSensors key={props.layer} overlay={overlay}/>}</Canvas>
 {sensors&&<svg ref={overlay} width="100%" height="100%" style={{position:'absolute',inset:0,pointerEvents:'none',overflow:'visible'}} role="img" aria-label={names.join(', ')}>
  {names.map((name,i)=><g key={name}>

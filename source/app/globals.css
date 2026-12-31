@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import "tailwindcss" source(".");
 :root{--ink:#071421;--a:#32e5cb;--pad:6vw;color:var(--ink);font:16px 'Manrope Variable',sans-serif;scroll-behavior:smooth;scroll-padding-top:72px}
 button,a{cursor:pointer;transition:.24s}button:hover,a:hover{color:#009885}button:focus-visible,a:focus-visible{outline:3px solid #009ba2;outline-offset:4px}
 header,.foot,nav,.logo,.actions,.btn,.lang,.foot a,.foot span,.tabs,.flow,.signal,.line button{display:flex;align-items:center}
@@ -179,3 +179,27 @@ body .tools>button:nth-child(2)::before{opacity:1}
 .svEstimate{display:flex;flex-wrap:wrap;justify-content:space-between;padding:15px 0;gap:8px;font-variant-numeric:tabular-nums}
 .svPlan>div{min-width:0}
 @media(max-width:600px){.svMilestone{grid-template-columns:1fr;gap:8px}.svPlan{overflow-wrap:anywhere}}
+
+.visual .expandView {
+  position: absolute;
+  top: 12px;
+  right: max(12px, 2vw);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #ffffff50;
+  background: #05121ecc;
+  color: white;
+}
+.visual .expandView:hover { color: var(--a); border-color: currentColor }
+.hero .visual:fullscreen {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at center, #10434c, #04101c 75%);
+}
+.hero .visual:fullscreen .view { inset: 0 }
+.hero .visual:fullscreen .armCaption { bottom: max(16px, env(safe-area-inset-bottom)) }
+.hero .visual:fullscreen .expandView { top: max(16px, env(safe-area-inset-top)) }

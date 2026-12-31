@@ -1,4 +1,5 @@
 'use client'
+import { supports3D } from './display'
 import React,{useEffect,useRef,useState,lazy,Suspense} from 'react'
 import {RotateCcw,RotateCw,Play,Pause} from 'lucide-react'
 const Model=lazy(()=>import('./Model'))
@@ -28,8 +29,7 @@ function restore(){
  R(0)
  reset(value=>value+1)
 }
-useEffect(()=>{const gl=document.createElement('canvas').getContext('webgl2');if(!gl)return
-gl.getExtension('WEBGL_lose_context')?.loseContext()
+useEffect(()=>{if (!supports3D()) return
 const observer=new IntersectionObserver(([e])=>S(e.isIntersecting))
 observer.observe(ref.current!);return()=>observer.disconnect()},[])
 return <div><div className="fitStage" ref={ref}><Safe fallback={fallback}>{ready?<Suspense fallback={fallback}><Model fit={step} spin={spin} spinning={playing} resetView={resetView} onDrag={()=>play(false)} rot={turn} zoom={1}/></Suspense>:fallback}</Safe></div>
@@ -45,9 +45,7 @@ export function Robot({step,de,fallback,scene=0,fault=false}:{step:number,de:boo
  const [pose,setPose]=useState([96,0,20]),[reset,setReset]=useState(0)
  const t=(en:string,ger:string)=>de?ger:en
  useEffect(()=>{
-   const gl=document.createElement('canvas').getContext('webgl2')
-   if(!gl)return
-   gl.getExtension('WEBGL_lose_context')?.loseContext()
+   if (!supports3D()) return
    play(!matchMedia('(prefers-reduced-motion: reduce)').matches)
    const observer=new IntersectionObserver(([entry])=>show(entry.isIntersecting))
    observer.observe(ref.current!)

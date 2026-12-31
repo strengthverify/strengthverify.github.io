@@ -1,4 +1,5 @@
 'use client'
+import { supports3D, ExpandView, SceneGuard } from './display'
 import {Share} from "./Share"
 import {Evidence,Market} from './Planning'
 import Theme from './Theme'
@@ -69,9 +70,9 @@ function HandCycle({de,explode,rot,zoom,children}:{de:boolean,explode:boolean,ro
 }
 function View({pose=-1,de=false,core=undefined as number|undefined,fault=false,hero=false,layer=0,point=0,explode=false,auto=true,rot=0,zoom=1}){
 let [ready,set]=useState(false),[active,show]=useState(false),ref=useRef<HTMLDivElement>(null)
-useEffect(()=>{set(!!document.createElement('canvas').getContext('webgl2'));let io=new IntersectionObserver(([e])=>show(e.isIntersecting));io.observe(ref.current!);return()=>io.disconnect()},[])
+useEffect(()=>{set(supports3D());let io=new IntersectionObserver(([e])=>show(e.isIntersecting));io.observe(ref.current!);return()=>io.disconnect()},[])
 const fallback=core!==undefined?<Diagram i={core}/>:hero?<img className="armPhoto" alt="Reference · Shoulder, arm and hand support" src="/references/2584.webp"/>:<Hand bend={pose<0?0:pose}/>
-return <div className="view" ref={ref}>{ready&&active?<Suspense fallback={fallback}><Model de={de} key={core} {...{core,fault,hero,layer,explode,auto,rot,zoom,selected:pose>=0?6:-1,angle:pose<0?0:pose*1.32,pose}}/></Suspense>:fallback}</div>}
+return <div className="view" ref={ref}>{ready&&active?<SceneGuard fallback={fallback}><Suspense fallback={fallback}><Model de={de} key={core} {...{core,fault,hero,layer,explode,auto,rot,zoom,selected:pose>=0?6:-1,angle:pose<0?0:pose*1.32,pose}}/></Suspense>{hero && <ExpandView de={de}/>}</SceneGuard>:fallback}</div>}
 function Diagram({i}:{i:number}){
  return <svg className="mechDiagram" viewBox="0 0 280 122" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
  {i===0?<g><path d="M119 110Q105 98 97 82L78 61Q78 48 90 53L108 68V24a7 7 0 0 1 14 0v30h4V14a7 7 0 0 1 14 0v40h4V21a7 7 0 0 1 14 0v36h4V36a7 7 0 0 1 14 0v42l-12 32Z"/>{[115,133,151,169].map((x,n)=><circle key={x} cx={x} cy={n===3?49:37} r="4" fill="#00b6a8"/>)}<path stroke="#00b6a8" d="M120 81h9l5-12 8 24 6-12h13M183 43h43m-43 12h26M64 82h27"/></g>:i===1?<g transform="translate(137 61)"><path d="M-112 0H112"/>{[-72,-41,41,72].map(x=><ellipse key={x} cx={x} rx="13" ry="38"/>)}{[-24,-16,-8,0,8,16,24].map(x=><ellipse key={x} cx={x} rx="16" ry="46" stroke="#d28239"/>)}<path stroke="#00b6a8" d="M-100 -18q-15 18 0 36l-11 -3m11 3 2-11M90 -19l16 19-16 19zM107 -19v38"/></g>:<g><rect x="106" y="21" width="70" height="80" rx="8"/>{[38,82].map((y,j)=><g key={y} stroke={j?'#0c9cd1':'#00b6a8'}><path transform={'translate(0 '+y+')'} d="M24 0h17l6-12 10 24 8-12h41m70 0h70"/><circle cx="87" cy={y} r="4" fill="currentColor"/></g>)}<path d="M128 55h26m-26 12h26"/></g>}
