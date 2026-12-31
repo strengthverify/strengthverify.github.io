@@ -3,7 +3,7 @@
 button,a{cursor:pointer;transition:.24s}button:hover,a:hover{color:#009885}button:focus-visible,a:focus-visible{outline:3px solid #009ba2;outline-offset:4px}
 header,.foot,nav,.logo,.actions,.btn,.lang,.foot a,.foot span,.tabs,.flow,.signal,.line button{display:flex;align-items:center}
 header,.foot{position:absolute;left:0;width:100%;padding:0 var(--pad);justify-content:space-between;color:white;z-index:5}
-header{height:84px;position:fixed;transition:.4s;border-bottom:1px solid #ffffff16}.solid{background:#04111cef;backdrop-filter:blur(16px);height:72px}
+header{height:84px;position:fixed;z-index:6;transition:.4s;border-bottom:1px solid #ffffff16}.solid{background:#04111cef;backdrop-filter:blur(16px);height:72px}
 .logo{font-size:clamp(19px,1.58vw,28px);font-weight:780;letter-spacing:-.055em;gap:8px;width:fit-content}.lang,nav{font-size:14px;font-weight:600;gap:2vw}.lang{gap:7px}.menu{display:none}
 .hero,.dark,footer{background:#05121e;color:#f8fafc}.hero{min-height:max(780px,100svh);position:relative;display:flex;align-items:center;overflow:hidden;background:radial-gradient(ellipse 44% 64% at 76% 49%,#10434c,#081e2d 52%,transparent 99%),#04101c}
 .visual{position:absolute;width:52%;height:80%;right:0;top:11%;display:grid;place-items:center}.orbit,.orbit:before,.orbit:after{position:absolute;border-radius:100%;border:1px solid #8ccbd927;width:min(42vw,66vh);aspect-ratio:1}.orbit:before,.orbit:after{content:'';inset:5%;width:90%;border-style:dashed}.orbit:after{inset:-9%;width:118%;border-style:solid;border-color:#94dff411}
