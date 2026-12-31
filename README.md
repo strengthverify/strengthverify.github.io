@@ -20,9 +20,10 @@ The React and TypeScript project is in [source](source/). GitHub Pages serves th
 cd source
 npm ci --ignore-scripts
 npm audit
-npm run build
-node verify.mjs
+npm run check
 ```
+
+The check command runs the rendering tests, builds the site and verifies the generated HTML, local assets, policy, sitemap and manifest. Edit [modelScale.mjs](source/app/modelScale.mjs) to tune the rendering limits. Featured desktop models can use up to 3840 × 2160 pixels. Mobile layouts and secondary scenes have lower limits. Actual dimensions depend on the canvas size and display density.
 
 Preview the generated files with a local static server from the source directory.
 
