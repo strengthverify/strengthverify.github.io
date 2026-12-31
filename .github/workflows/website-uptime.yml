@@ -1,0 +1,22 @@
+name: Website availability
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */6 * * *'
+permissions:
+  contents: read
+jobs:
+  availability:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify HTTPS pages and analytics markup
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error --location --max-time 30 --retry 2 --proto '=https' https://strengthverify.github.io/ -o /tmp/home.html
+          grep -Fq 'cloudflareinsights.com/beacon.min.js' /tmp/home.html
+          grep -Fq 'collaboration.html' /tmp/home.html
+          curl --fail --silent --show-error --location --max-time 30 --retry 2 --proto '=https' https://strengthverify.github.io/collaboration.html -o /tmp/collaboration.html
+          grep -Fq 'Engineering validation' /tmp/collaboration.html
+          grep -Fq 'mailto:' /tmp/collaboration.html
