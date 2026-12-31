@@ -1,0 +1,4 @@
+import './globals.css'
+import '@fontsource-variable/manrope'
+export const metadata={title:'StrengthVerify — Hand & wrist rehabilitation',description:'Explore wearable rehabilitation research and the measurement of independent mechanical work in Reutlingen, Germany.'}
+export default function Layout({children}:{children:React.ReactNode}){return <html lang="en" suppressHydrationWarning><head><link rel="manifest" href="/manifest.webmanifest"/><link rel="apple-touch-icon" href="/sv-180.png"/><link rel="icon" href="/sv-192.png"/><meta name="theme-color" content="#04111c"/><meta name="apple-mobile-web-app-title" content="StrengthVerify"/><script src="/startup-v1.js"></script><meta name="apple-mobile-web-app-capable" content="yes"/><script defer src="/install.js"></script></head><body>{children}</body></html>}
