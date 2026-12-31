@@ -2,7 +2,9 @@
   "name": "strengthverify-pages",
   "private": true,
   "scripts": {
-    "build": "vite build"
+    "build": "vite build",
+    "test": "node --test modelScale.test.mjs",
+    "check": "npm test && npm run build && node verify.mjs"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "6.0.0",
