@@ -1,0 +1,21 @@
+{
+  "name": "strengthverify-pages",
+  "private": true,
+  "scripts": {
+    "build": "vite build"
+  },
+  "dependencies": {
+    "react": "19.2.6",
+    "react-dom": "19.2.6",
+    "react-is": "16.13.1",
+    "@react-three/fiber": "9.8.2",
+    "lucide-react": "1.31.0",
+    "three": "0.188.0",
+    "recharts": "3.8.0",
+    "@fontsource-variable/manrope": "6.0.0",
+    "tailwindcss": "4.2.1",
+    "@tailwindcss/postcss": "4.2.1",
+    "postcss": "8.5.23",
+    "vite": "8.0.13"
+  }
+}

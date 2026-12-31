@@ -1,10 +1,5 @@
 'use client'
-import {useEffect,useState} from 'react'
-export function PublicNotice(){
- const [notice,set]=useState('')
- useEffect(()=>{fetch('/api/site-info',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}).then(r=>r.json() as Promise<{notice:string}>).then(d=>set(d.notice)).catch(()=>{})},[])
- return notice?<p>{notice}</p>:null
-}
+import {useState} from 'react'
 export function Share({de}:{de:boolean}){
  const [copied,set]=useState(false)
  return <button type="button" onClick={async()=>{
