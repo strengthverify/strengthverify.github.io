@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Research &amp; validation | StrengthVerify</title>
+<link rel="canonical" href="https://strengthverify.github.io/research.html">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#04111c;color:#f3f9ff;font:17px/1.55 system-ui,sans-serif}
+main,header,footer{width:min(1100px,90%);margin:auto}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{padding:24px 0}
+a{color:#a7eaff;text-underline-offset:5px}
+header a{color:white;text-decoration:none;font-weight:650}
+section{padding:clamp(34px,6vw,78px) 0;border-top:1px solid #264052}
+.grid{display:grid;grid-template-columns:1fr 1.12fr;gap:5%;align-items:center}
+h1,h2,h3{line-height:1.08;letter-spacing:-.04em;margin:16px 0}
+h1{font-size:clamp(38px,5vw,68px)}
+h2{font-size:clamp(29px,4vw,46px)}
+p,li{color:#bbcedb;max-width:70ch}
+small{font-size:13px;font-weight:650;text-transform:uppercase;letter-spacing:.1em;color:#6ce4d0}
+article{border:1px solid #305168;border-radius:22px;background:linear-gradient(145deg,#102d42,#081b2c);padding:clamp(18px,3vw,34px)}
+article p,footer{font-size:15px}
+article p:last-child{margin-bottom:0}
+.track{display:flex;border-radius:8px;overflow:hidden;height:38px;margin:20px 0;background:#223c51}
+.track span{background:currentColor}
+.human{color:#6ce4d0}.robot{color:#85baff}
+output{font-weight:bold;font-variant-numeric:tabular-nums}
+input{display:block;width:100%;margin:12px 0;height:26px;accent-color:currentColor;cursor:pointer}
+label{display:block;margin-top:18px}
+li{padding:12px 0;border-bottom:1px solid #234153}
+strong{color:#fff}
+ol{padding-left:22px}
+.cta{display:inline-block;background:white;color:#061a28;text-decoration:none;border-radius:30px;font-weight:650;padding:12px 22px}
+@media(max-width:800px){.grid{grid-template-columns:1fr;gap:26px}}
+@media print{body,main p,li,strong,small{background:white;color:black}header,footer,article,.cta{display:none}.grid{display:block}section{padding:10px 0}h1,h2{font-size:22px}body{font-size:11pt}}
+</style>
+<script defer src="/research.js"></script></head>
+<body><header><a href="/">← StrengthVerify</a><a id="language" href="?lang=de" lang="de">Deutsch</a></header>
+<main>
+<section class="grid">
+<div><small data-de="Forschung & Validierung">Research &amp; validation</small>
+<h1 data-de="Wer erzeugt die Kraft?">Who supplies the force?</h1>
+<p data-de="Dieselbe Fingerbewegung kann mit viel oder wenig Unterstützung gelingen. Wir wollen prüfen, wie genau der Handschuh beide Kraftanteile trennen kann.">The same finger movement can take more or less robotic help. We want to test how accurately the glove can separate the two contributions.</p>
+<a href="/#core-3d" data-de="3D-Modell ansehen ↗">Explore the 3D model ↗</a> · <a href="/#palm" data-de="Sensoren der Handfläche ↗">Palm sensors ↗</a></div>
+<article>
+<small data-de="Simulation · Keine Messdaten">Simulation · No measured data</small>
+<h2 data-de="Kraftanteile">Force contributions</h2>
+<div class="row"><span data-de="Gesamtkraft">Combined force</span><output id="total" for="person assist">5.0 N</output></div>
+<div class="track" aria-hidden="true"><span class="human" style="width:60%"></span><span class="robot" style="width:40%"></span></div>
+<label class="human"><span class="row"><span data-de="Eigenkraft">Patient effort</span><output id="p" for="person">3.0 N</output></span><input id="person" type="range" min="0" max="5" step=".1" value="3"></label>
+<label class="robot"><span class="row"><span data-de="Roboterunterstützung">Robot assistance</span><output id="r" for="assist">2.0 N</output></span><input id="assist" type="range" min="0" max="5" step=".1" value="2"></label>
+<p data-de="Stellen Sie 1 N Eigenkraft und 4 N Unterstützung ein. Die Summe bleibt 5 N. Das Beispiel addiert zwei vorgegebene Kräfte in gleicher Richtung. Die Summe allein verrät den Eigenanteil nicht.">Try 1 N of effort and 4 N of assistance. The total stays at 5 N. This example adds two known forces in the same direction. The total alone cannot reveal patient effort.</p>
+</article></section>
+<section>
+<small data-de="Prüfplan · Entwurf">Bench plan · Draft</small>
+<h2 data-de="Erster Versuch mit einem Finger und dem Handgelenk">First test with one finger and the wrist</h2>
+<p data-de="Wir planen einen mechanischen Prüfstand ohne Versuchspersonen. Die folgenden Grenzen sind vorläufige Entwicklungsziele. Es liegen noch keine Messergebnisse vor.">We plan to use a mechanical fixture without human participants. The limits below are proposed engineering targets. No bench results are available yet.</p>
+<ol>
+<li><strong data-de="Antrieb trennen. ">Isolate the drive. </strong><span data-de="Bei mechanisch getrenntem Antrieb die Restkraft ohne externe Last prüfen. Ziel im unteren Messbereich ist ein Betrag von höchstens 0,05 N.">With the drive mechanically disconnected and no external load, check residual force. The proposed low-range limit is 0.05 N in either direction.</span></li>
+<li><strong data-de="Referenzlasten vergleichen. ">Compare reference loads. </strong><span data-de="Rückführbare Lasten bei 0, 25, 50, 75 und 100 % jedes Bereichs auf- und absteigend prüfen. Fünf Durchläufe. Maximaler absoluter Fehler je Messpunkt 0,05 N im Bereich 0–10 N und 0,5 N im Bereich 0–100 N.">Apply traceable loads at 0, 25, 50, 75 and 100% of each range, increasing and decreasing over five cycles. Target maximum absolute error at every point is 0.05 N for 0–10 N and 0.5 N for 0–100 N.</span></li>
+<li><strong data-de="Bewegung unabhängig prüfen. ">Cross-check movement. </strong><span data-de="Den Winkel mit einer unabhängigen Referenz vergleichen. Ziel ist eine Abweichung von höchstens 0,5°. Bei fehlender Referenz den Versuch als ungültig markieren.">Compare the angle with an independent reference. Target absolute error is at most 0.5°. Flag a missing reference as an invalid trial.</span></li>
+</ol>
+<p data-de="Vor dem Versuch legen wir Messunsicherheit und Entscheidungsregel fest. Bei einer Grenzüberschreitung gilt der Test als nicht bestanden. Unklare Ergebnisse bleiben offen. Wir dokumentieren auch Drift, Hysterese und Streuung.">Before testing, we will define measurement uncertainty and the decision rule. A confirmed limit violation fails the test. Inconclusive results stay open. We will also report drift, hysteresis and repeatability.</p>
+</section>
+<section class="grid"><div><small data-de="Entwicklungsstand">Development status</small>
+<h2 data-de="Nächste Schritte">Next milestones</h2>
+<p data-de="Zuerst bauen wir den Prüfstand. Danach prüfen wir den getrennten Antrieb und vergleichen bekannte Lasten bei wechselnder Unterstützung. Die klinische Validierung steht noch aus.">First we will build the fixture. Then we will test drive isolation and compare known loads under varying assistance. Clinical validation is still pending.</p></div>
+<div><h3 data-de="An der Studie mitwirken">Help shape the study</h3>
+<p data-de="Welche Änderung der Fingerkraft würde Ihre Therapieentscheidung beeinflussen? Wir suchen Fachkräfte aus Therapie und Rehabilitation für Interviews. Bitte keine Patientendaten senden.">What change in finger force would affect your therapy decisions? We welcome interviews with therapists and rehabilitation clinicians. Please omit patient information.</p>
+<a class="cta" href="mailto:rahul.arora111786@gmail.com?subject=StrengthVerify%20research%20interview" data-de="Interview per E-Mail anfragen">Email about an interview</a></div></section>
+</main><footer><a href="/collaboration.html" data-de="Kooperation, Datenschutz und Impressum">Collaboration, privacy and imprint</a><a href="/" data-de="Zur Startseite ↑">Back to home ↑</a></footer>
+</body></html>
