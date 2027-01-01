@@ -1,0 +1,24 @@
+name: Website checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: |
+          for script in assets/*.js; do node --check "$script"; done
+          node --check research.js
+          cmp contact.js source/public/contact.js
+          cmp StrengthVerify-Pitch.pdf source/public/StrengthVerify-Pitch.pdf
+          echo '7324b89f47c49255b32346c9f2a2d61756ba314b1bb2eb2dd92ab450685447be  StrengthVerify-Pitch.pdf' | sha256sum -c -
+          cd source
+          npm test
+          npm ci --ignore-scripts --no-audit
+          npm run build
+          node verify.mjs
+          npm audit --audit-level=high

@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "build": "vite build",
-    "test": "node --test modelScale.test.mjs",
+    "test": "node --test modelScale.test.mjs contact.test.mjs",
     "check": "npm test && npm run build && node verify.mjs"
   },
   "dependencies": {
