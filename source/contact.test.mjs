@@ -1,5 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import {webcrypto as crypto} from 'node:crypto'
 import vm from 'node:vm'
 import {readFileSync} from 'node:fs'
 const code=readFileSync(new URL('./public/contact.js',import.meta.url),'utf8')
@@ -14,7 +15,7 @@ function setup(result, consent=true, trap='') {
     if(result==='offline') throw new Error('offline')
     return {ok:result!=='error',json:async()=>result}
   }
-  vm.runInNewContext(code,{window,fetch,AbortController,setTimeout,clearTimeout,FormData:function(){return data}})
+  vm.runInNewContext(code,{window,fetch,crypto,AbortController,setTimeout:(fn,ms)=>ms<3000?queueMicrotask(fn):null,clearTimeout,FormData:function(){return data}})
   const send=()=>window.submitStrengthVerify({preventDefault(){},currentTarget:form},x=>reports.push(x),x=>x)
   return {calls,reports,send,form,button}
 }
@@ -47,3 +48,12 @@ for(const result of ['offline','invalid','limited','error','unknown']){
     assert.doesNotMatch(reports.at(-1),/Enquiry received/)
   })
 }
+
+test('network retries reuse a single idempotency key',async()=>{
+  const {send,calls}=setup('offline')
+  await send()
+  assert.equal(calls.length,3)
+  const ids=calls.map(c=>JSON.parse(c.options.body).payload.request_id)
+  assert.equal(new Set(ids).size,1)
+  assert.match(ids[0],/^[a-f0-9-]{36}$/)
+})
