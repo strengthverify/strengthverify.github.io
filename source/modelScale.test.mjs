@@ -31,3 +31,9 @@ test('ultrawide and rotated displays respect the dimension limit', () => {
 test('a hidden canvas still gets a finite scale', () => {
   assert.equal(modelScale({ ...desktop, width: 0, height: 0 }), 2)
 })
+
+test('small high-density phones cap canvas costs', () => {
+  const phone = { width:390, height:500, viewportWidth:390, devicePixelRatio:3 }
+  assert.equal(modelScale({...phone, featured:true}),1.5)
+  assert.equal(modelScale({...phone, featured:false}),1.25)
+})

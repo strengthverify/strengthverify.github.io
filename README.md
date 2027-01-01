@@ -10,7 +10,7 @@ The interactive website includes a 3D arm and hand model, force and movement sim
 
 Use the language switch for English or German. On WebGL 2 devices, the expand button opens the full arm model on browsers that support fullscreen. Other devices receive a static illustration. The offline page provides a way to retry after reconnecting.
 
-The local contact demo does not submit data. Use fictional examples only. The original hosted test form is a separate service.
+The homepage accepts business enquiries through a write-only Supabase function. Review web-v1 entries in sv_private.enquiries in strengthverify-staging. No email notification is configured. The PDF is a public download. For QA, use synthetic data only.
 
 ## Building the site
 

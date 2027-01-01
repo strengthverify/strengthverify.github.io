@@ -16,7 +16,7 @@ export function modelScale({ width, height, featured, viewportWidth, devicePixel
   const target = Math.max(devicePixelRatio || 1, minimum)
 
   return Math.min(
-    MAX_DENSITY,
+    mobile ? (featured ? 1.5 : 1.25) : MAX_DENSITY,
     target,
     Math.sqrt(budget / Math.max(1, width * height)),
     MAX_DIMENSION / Math.max(1, width, height),
