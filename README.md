@@ -10,7 +10,7 @@ The interactive website includes a 3D arm and hand model, force and movement sim
 
 Use the language switch for English or German. On WebGL 2 devices, the expand button opens the full arm model on browsers that support fullscreen. Other devices receive a static illustration. The offline page provides a way to retry after reconnecting.
 
-The homepage accepts business enquiries through a write-only Supabase function. Review web-v1 entries in sv_live.enquiries in strengthverify-staging. No email notification is configured. The PDF is a public download. For QA, use synthetic data only.
+The homepage accepts business enquiries through a write-only Supabase function. Review web-v1 entries in sv_live.enquiries in strengthverify-staging. A separate hourly ChatGPT task checks for new consented requests and forwards them to strengthverifyinfo@gmail.com. Review the protected inbox if forwarding is delayed. Email copies require separate retention management. The PDF is a public download. For QA, use synthetic data only.
 
 ## Building the site
 
