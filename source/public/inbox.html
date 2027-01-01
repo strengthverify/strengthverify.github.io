@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src https://paejtdnsfthuhwwzwcbf.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Website inbox | StrengthVerify</title>
+<style>
+*{box-sizing:border-box}body{background:#04111c;color:white;font:16px/1.6 system-ui;margin:6vh auto;width:min(92%,850px)}a,small{color:#7fe9d6}section,article{background:#0b2233;border:1px solid #264961;border-radius:20px;padding:24px;margin:20px 0;overflow-wrap:anywhere}input,button{padding:12px;border:0;border-radius:10px;font:inherit}input{display:block;width:100%;margin:6px 0 18px}button{background:#fff;color:#04111c;cursor:pointer;margin:4px}p{white-space:pre-wrap}h1{line-height:1.15}button:disabled{opacity:.55}
+</style><script defer src="/inbox.js"></script></head><body>
+<a href="/">← StrengthVerify</a><h1>Website enquiries</h1>
+<p role="status" id="status">Sign in with the authorised administrator account.</p>
+<section id="login"><form id="credentials" method="post">
+<label>Email<input id="email" type="email" autocomplete="username" required></label>
+<label>Password<input id="password" type="password" autocomplete="current-password" required></label><button>Continue</button></form></section>
+<section hidden id="mfa"><form id="verify" method="post">
+<p id="setup"></p><label>Authenticator code<input id="code" inputmode="numeric" pattern="[0-9]{6}" autocomplete="one-time-code" required></label><button>Verify</button></form></section>
+<div hidden id="tools"><button id="refresh">Refresh</button><button id="exit">Sign out</button><p id="health"></p><div id="items"></div></div>
+</body></html>
